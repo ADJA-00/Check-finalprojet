@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CinéScope - Catalogue de films</title>
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <header class="app-header">
+      <div class="brand">
+        <span class="brand-logo">🎬</span>
+        <div class="brand-text">
+          <h1>CinéScope</h1>
+          <p>Explorez les meilleurs films du moment</p>
+        </div>
+      </div>
+      <div class="search-filters">
+        <div class="search-group">
+          <label for="search-input">Recherche</label>
+          <div class="search-input-wrapper">
+            <input
+              type="text"
+              id="search-input"
+              placeholder="Rechercher par titre, acteur..."
+            />
+          </div>
+        </div>
+        <div class="filters-group">
+          <div class="filter">
+            <label for="genre-select">Genre</label>
+            <select id="genre-select">
+              <option value="all">Tous</option>
+            </select>
+          </div>
+          <div class="filter">
+            <label for="year-select">Année</label>
+            <select id="year-select">
+              <option value="all">Toutes</option>
+            </select>
+          </div>
+          <div class="filter">
+            <label for="sort-select">Trier par</label>
+            <select id="sort-select">
+              <option value="rating-desc">Note décroissante</option>
+              <option value="rating-asc">Note croissante</option>
+              <option value="year-desc">Année décroissante</option>
+              <option value="year-asc">Année croissante</option>
+              <option value="title-asc">Titre (A-Z)</option>
+            </select>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="app-main">
+      <section class="overview">
+        <div class="overview-item">
+          <span class="label">Films affichés</span>
+          <span class="value" id="movies-count">0</span>
+        </div>
+        <div class="overview-item">
+          <span class="label">Favoris</span>
+          <span class="value" id="favorites-count">0</span>
+        </div>
+        <div class="overview-item">
+          <span class="label">Note moyenne</span>
+          <span class="value" id="average-rating">-</span>
+        </div>
+      </section>
+
+      <section class="movies-section">
+        <div class="movies-header">
+          <h2>Catalogue de films</h2>
+          <button id="toggle-favorites" class="btn-secondary">
+            Afficher uniquement les favoris
+          </button>
+        </div>
+        <div id="movies-grid" class="movies-grid">
+          <!-- Les cartes de films seront injectées ici en JavaScript -->
+        </div>
+        <p id="no-results" class="no-results hidden">
+          Aucun film ne correspond à vos critères. Essayez d'élargir la
+          recherche ou de réinitialiser les filtres.
+        </p>
+      </section>
+    </main>
+
+    <footer class="app-footer">
+      <p>&copy; 2025 CinéScope - Tous droits réservés</p>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>
